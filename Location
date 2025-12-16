@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Share Your Location</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 330px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+}
+
+button {
+  background: #0095f6;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #0077cc;
+}
+
+.info {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.result {
+  margin-top: 15px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Share Your Location</h2>
+
+  <div class="info">
+    This page will ask for your location.<br>
+    You can allow or deny access.
+  </div>
+
+  <button onclick="getLocation()">Share Location</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function getLocation() {
+  const result = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    result.innerText = "Geolocation is not supported by your browser.";
+    return;
+  }
+
+  result.innerText = "Waiting for permission...";
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+
+      result.innerHTML = `
+        <b>Latitude:</b> ${lat}<br>
+        <b>Longitude:</b> ${lon}<br><br>
+        <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">
+          Open in Google Maps
+        </a>
+      `;
+    },
+    () => {
+      result.innerText = "Location permission denied.";
+    }
+  );
+}
+</script>
+
+</body>
+</html>
